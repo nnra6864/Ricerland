@@ -6,21 +6,18 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("vicinae server")
     hl.exec_cmd("hypridle")
     hl.exec_cmd("ydotoold")
-    hl.exec_cmd("lan-mouse daemon")
-    hl.exec_cmd("kdeconnectd")
+    --hl.exec_cmd("lan-mouse daemon")
+    hl.exec_cmd("kdeconnectd -platform offscreen")
     hl.exec_cmd("kdeconnect-indicator")
-    hl.exec_cmd("openrgb --startminimized --profile 'Off' --server")
+    --hl.exec_cmd("openrgb --startminimized --profile 'Off' --server")
     hl.exec_cmd("hyprpaper")
     hl.exec_cmd("fish -c 'app-usage track'")
-    hl.exec_cmd("gsr-ui launch-daemon")
 
     -- Main
     local main_workspace = "1 silent"
-    hl.exec_cmd(defs.apps.browser, { workspace = main_workspace })
 
     -- Social
     local social_workspace = "2 silent"
-    hl.exec_cmd("mumble", { workspace = social_workspace })
 
     -- Special
     local special_workspace = "special"

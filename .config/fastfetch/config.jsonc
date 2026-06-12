@@ -8,7 +8,8 @@
       "2": "#2e9990"
     },
     "padding": {
-      "top": 7,
+      "top": 4,
+      "right": 3,
       "left": 3,
       "right": 3
     }
