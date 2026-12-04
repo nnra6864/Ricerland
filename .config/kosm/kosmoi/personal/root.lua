@@ -161,7 +161,7 @@ function tweaks.hyprland(app, look, host)
 
     app.scrolling = {
         fullscreen_on_one_column = false,
-        column_width = 0.499,
+        column_width = host == "synekdemos" and 1.0 or 0.499,
         focus_fit_method = host == "synekdemos" and "center" or "clamped_center",
         follow_focus = "soft",
         follow_min_visible = 1,
@@ -187,7 +187,7 @@ function tweaks.hyprland(app, look, host)
 end
 
 -- How my terminals behave, and Ghostty's smooth cursor shader.
-function tweaks.terminals(kitty, ghostty)
+function tweaks.terminals(kitty, ghostty, host)
     kitty.mouse.mouse_hide_wait = { seconds = 0 }
     kitty.window.confirm_os_window_close = { windows = 0 }
     kitty.advanced.shell_integration = { no_cursor = true }
@@ -196,7 +196,7 @@ function tweaks.terminals(kitty, ghostty)
     ghostty.window_decoration = "server"
     ghostty.resize_overlay = "never"
     ghostty.custom_shader = { "./shaders/smooth_cursor.glsl" }
-    ghostty.custom_shader_animation = { boolean = true }
+    ghostty.custom_shader_animation = { boolean = host == "synekdemos" and false or true }
 end
 
 -- Sounds, the bell and font rendering.
@@ -409,7 +409,7 @@ local function personalize(base, look, theme, tweakIcons, wallpaper, host)
     local beautyline = kosm.get(base, "icons.icons.beautyline")
     if beautyline ~= nil then tweakIcons(beautyline, theme) end
     tweaks.hyprland(base.hyprland, look, host)
-    tweaks.terminals(base.kitty, base.ghostty)
+    tweaks.terminals(base.kitty, base.ghostty, host)
     tweaks.gtk(base.gtk)
     tweaks.fastfetch(base.fastfetch)
     tweaks.ohmyposh(base.ohmyposh, theme)
