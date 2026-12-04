@@ -136,9 +136,10 @@ local function plugin(name, settings)
     }
 end
 
--- How Hyprland behaves for me: the scrolling layout, input, focus and the dynamic cursors
--- plugin; kosm writes it whole into kosm.lua, which hyprland.lua loads.
-function tweaks.hyprland(app, look)
+-- How Hyprland behaves for me on `host` (nil: no machine in particular): the scrolling layout,
+-- input, focus and the dynamic cursors plugin; kosm writes it whole into kosm.lua, which
+-- hyprland.lua loads.
+function tweaks.hyprland(app, look, host)
     app.target = { generate = "~/.config/hypr/kosm.lua" }
 
     app.general.layout = "scrolling"
@@ -161,7 +162,7 @@ function tweaks.hyprland(app, look)
     app.scrolling = {
         fullscreen_on_one_column = false,
         column_width = 0.499,
-        focus_fit_method = "clamped_center",
+        focus_fit_method = host == "synekdemos" and "center" or "clamped_center",
         follow_focus = "soft",
         follow_min_visible = 1,
         wrap_focus = false,
@@ -402,12 +403,12 @@ function tweaks.nvim(app)
     }
 end
 
--- My settings of single apps in `theme`, the look's icons through `tweakIcons`, and
+-- My settings of single apps in `theme` on `host`, the look's icons through `tweakIcons`, and
 -- `wallpaper` on every monitor.
-local function personalize(base, look, theme, tweakIcons, wallpaper)
+local function personalize(base, look, theme, tweakIcons, wallpaper, host)
     local beautyline = kosm.get(base, "icons.icons.beautyline")
     if beautyline ~= nil then tweakIcons(beautyline, theme) end
-    tweaks.hyprland(base.hyprland, look)
+    tweaks.hyprland(base.hyprland, look, host)
     tweaks.terminals(base.kitty, base.ghostty)
     tweaks.gtk(base.gtk)
     tweaks.fastfetch(base.fastfetch)
@@ -430,24 +431,24 @@ local function personalLook(look)
     return look
 end
 
--- The base in `look`, with my keyboard and editor, then my settings of single apps, of the
--- look's icons and its wallpaper.
-local function wearing(look, tweakIcons, wallpaper)
+-- The base in `look`, with my keyboard and editor, then my settings of single apps on `host`,
+-- of the look's icons and its wallpaper.
+local function wearing(look, tweakIcons, wallpaper, host)
     local mine = personalLook(look)
     local base = kosm_base.from(mine, chosen_apps)
-    personalize(base, mine, mine.theme, tweakIcons, wallpaper)
+    personalize(base, mine, mine.theme, tweakIcons, wallpaper, host)
     return { base = base }
 end
 
 -- The base in `look` with the theme built from `input`, named `name`, then the same as
 -- `wearing`, with Krystallos' icons.
-local function wearingTheme(look, input, name, background_alpha, wallpaper)
+local function wearingTheme(look, input, name, background_alpha, wallpaper, host)
     local mine = personalLook(look)
     local theme = kosm.Theme.from(input)
     theme.name = name
     theme.background_alpha = background_alpha or look.theme.background_alpha
     local base = kosm_base.fromTheme(mine, theme, chosen_apps)
-    personalize(base, mine, theme, icons.krystallos, wallpaper)
+    personalize(base, mine, theme, icons.krystallos, wallpaper, host)
     return { base = base }
 end
 
@@ -471,9 +472,20 @@ local Base = {
     base = kosm.optional(kosm_base.Base),
 }
 
+-- My machines, as kosm.enum names them.
+local hosts = { "nous", "egregoros", "ergasterion", "synekdemos" }
+
+--- The machine kosm runs on: `--host <name>` applies as if on another one.
+local HostParams = {
+    --- The machine, filled from its hostname.
+    host = kosm.enum(hosts)("nous"),
+}
+
 --- `--wallpaper <file or folder>` takes the look from another picture; `--colors-only true`
 --- takes only its colors.
 local Params = {
+    --- The machine, filled from its hostname.
+    host = kosm.enum(hosts)("nous"),
     --- The picture the look comes from, and the wallpaper. A folder: a random picture in it or
     --- its subfolders, a new one on every apply.
     wallpaper = kosm.default(kosm.Image, { path = wallpapers_folder }),
@@ -490,11 +502,16 @@ local FrozenParams = {
 return {
     Base = Base,
     Params = Params,
+    HostParams = HostParams,
     FrozenParams = FrozenParams,
     --- Krystallos on my base: `kosm apply personal`.
-    kosmos = kosm.value(Base, function() return wearing(krystallos.look(), icons.krystallos, wallpapers.krystallos) end),
+    kosmos = kosm.takes(HostParams, function(params)
+        return wearing(krystallos.look(), icons.krystallos, wallpapers.krystallos, params.host)
+    end),
     --- Krystallos' light look on my base: `kosm apply personal.light`.
-    light = kosm.value(Base, function() return wearing(krystallos.light_look(), icons.krystallos, wallpapers.light) end),
+    light = kosm.takes(HostParams, function(params)
+        return wearing(krystallos.light_look(), icons.krystallos, wallpapers.light, params.host)
+    end),
     --- `look` on my base, with the icons and wallpaper of the looks named `name` (`everforest`,
     --- `catppuccin`, `og_steam`), the bright picture for a light look. For the groups:
     --- `personal.wearing(everforest.hard_look(), "everforest")`.
@@ -508,9 +525,9 @@ return {
     image = kosm.takes(Params, function(params)
         if params.colors_only then
             local input = params.wallpaper:themeInput(image.options)
-            return wearingTheme(krystallosIn(input.mode), input, image.name, image.background_alpha, params.wallpaper.path)
+            return wearingTheme(krystallosIn(input.mode), input, image.name, image.background_alpha, params.wallpaper.path, params.host)
         end
-        return wearing(lookFromImage(params.wallpaper), icons.krystallos, params.wallpaper.path)
+        return wearing(lookFromImage(params.wallpaper), icons.krystallos, params.wallpaper.path, params.host)
     end),
     --- Krystallos' fonts and values in the theme built from `input`, named `name`, with
     --- `wallpaper` on every monitor; Krystallos' light look for a light theme. For scripts:
