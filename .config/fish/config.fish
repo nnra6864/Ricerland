@@ -14,8 +14,10 @@ alias timeshit='timeshift'
 alias tm='tmux new -As'
 alias update-dots='git -C ~ pull --rebase origin nous && git -C ~ submodule sync --recursive && git -C ~ submodule update --init --recursive'
 alias wip='curl ifconfig.me --silent'
-alias ytdla 'yt-dlp -f bestaudio --extract-audio --exec \'du -sh {}\''
-alias ytdlv 'yt-dlp -f bestvideo+bestaudio --merge-output-format mkv --exec \'du -sh {}\''
+alias ytdla 'ytdl a'
+alias ytdlas 'ytdl as'
+alias ytdlv 'ytdl v'
+alias ytdlvs 'ytdl vs'
 
 # Path aliases
 alias cfg='cd ~/.config/'
@@ -45,7 +47,7 @@ if status is-interactive
     tv init fish | source
     fish_vi_key_bindings
 
-    oh-my-posh init fish --config ~/.config/oh-my-posh/Ricer.json | source
+    oh-my-posh init fish --config ~/.config/oh-my-posh/kosm.json | source
     #starship init fish | source
 
     nlear
