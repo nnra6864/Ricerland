@@ -13,29 +13,21 @@
    "global_shortcuts": {
       "toggle": ""
    },
-   "font": {
-      "normal": {
-         "family": "Maple Mono Normal NFP",
-         "size": 13
-      }
-   },
-   "theme": {
-      "dark": {
-         "name": "Ricer",
-         "icon_theme": "Ricer"
-      }
-   },
    "telemetry": {
       "system_info": false
    },
    "launcher_window": {
-      "opacity": 0.6,
       "client_side_decorations": {
          "enabled": true
       }
    },
    "favorites": [],
    "providers": {
+      "@dagimg-dot/store.vicinae.wifi-commander": {
+         "preferences": {
+            "network-cli-tool": "nmcli"
+         }
+      },
       "@system7/store.vicinae.keepassxc": {
          "preferences": {
             "database": "/home/nn/Data/.Enenra/Keepass/nnra.kdbx",
@@ -67,5 +59,6 @@
       "shortcuts": {
          "enabled": true
       }
-   }
+   },
+   "imports": ["kosm.json"]
 }

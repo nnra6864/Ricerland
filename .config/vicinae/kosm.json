@@ -1,0 +1,27 @@
+{
+  "theme": {
+    "dark": {
+      "name": "kosm",
+      "icon_theme": "kosm"
+    },
+    "light": {
+      "name": "kosm",
+      "icon_theme": "kosm"
+    }
+  },
+  "font": {
+    "normal": {
+      "family": "Maple Mono NFP",
+      "size": 13
+    }
+  },
+  "launcher_window": {
+    "opacity": 0.5,
+    "material": "blur",
+    "rounding": 10,
+    "client_side_decorations": {
+      "border_width": 2,
+      "shadow_size": 5
+    }
+  }
+}
