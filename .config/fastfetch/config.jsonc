@@ -3,16 +3,23 @@
   "logo": {
     "type": "command-raw",
     "source": "sh ~/.config/fastfetch/logo.sh",
+    "color": {
+      "1": "#2e8799",
+      "2": "#2e9990"
+    },
     "padding": {
       "top": 7,
-      "right": 3,
       "left": 3,
+      "right": 3
     }
   },
   "display": {
     "separator": "  ⪧",
     "color": {
-      "keys": "light_blue"
+      "keys": "#2e8799",
+      "title": "#2e8799",
+      "output": "#a3c5cc",
+      "separator": "#758387"
     },
     "key": {
       "width": 8,
@@ -24,37 +31,108 @@
       "char": {
         "elapsed": "❆",
         "total": "❄"
+      },
+      "color": {
+        "total": "#758387",
+        "border": "#758387"
       }
     },
     "percent": {
       "type": 3,
       "color": {
-        "green": "light_blue",
-        "yellow": "light_cyan",
-        "red": "light_green"
+        "green": "#2e8799",
+        "yellow": "#61b6c8",
+        "red": "#92e6fa"
+      }
+    },
+    "temp": {
+      "color": {
+        "green": "#3d9960",
+        "yellow": "#7a993d",
+        "red": "#993d48"
       }
     }
   },
   "modules": [
-    { "type": "title",    "format": "╭─── {#94}System{#} ────────────────────────────────────────────╮" },
-    { "type": "os",       "format": "{2}" },
-    { "type": "kernel",   "format": "{2}" },
-    { "type": "shell",    "format": "{1}" },
-    { "type": "terminal", "format": "{3}" },
-    { "type": "wm",       "format": "{2}" },
-    { "type": "font",     "format": "{1}" },
-    { "type": "cursor",   "format": "{1} ({2})" },
-    { "type": "packages", "format": "{pacman} pacman, {flatpak-system} flatpak-system, {flatpak-user} flatpak-user" },
-    { "type": "localip",  "format": "" },
-    { "type": "title",    "format": "├─── {#94}Hardware{#} ──────────────────────────────────────────┤" },
-    { "type": "display",  "format": "{6} {1}x{2}@{3}" },
-    { "type": "host",     "format": "{2}" },
-    { "type": "cpu",      "format": "{1}" },
-    { "type": "gpu",      "format": "{1} {2}" },
-    { "type": "title",    "format": "├──── {#94}Memory{#} ───────────────────────────────────────────┤" },
-    { "type": "memory",   "format": "{4} {1} / {2}" },
-    { "type": "disk",     "format": "{13} {1} / {2}" },
-    { "type": "zpool",    "format": "" },
-    { "type": "title",    "format": "╰─── ≺ {#94}{user-name}{#} ☦ {#94}{host-name}{#} ≻ ─────────────────────────────────────╯" },
+    {
+      "type": "title",
+      "format": "╭─── {#94}System{#} ────────────────────────────────────────────╮"
+    },
+    {
+      "type": "os",
+      "format": "{2}"
+    },
+    {
+      "type": "kernel",
+      "format": "{2}"
+    },
+    {
+      "type": "shell",
+      "format": "{1}"
+    },
+    {
+      "type": "terminal",
+      "format": "{3}"
+    },
+    {
+      "type": "wm",
+      "format": "{2}"
+    },
+    {
+      "type": "font",
+      "format": "{1}"
+    },
+    {
+      "type": "cursor",
+      "format": "{1} ({2})"
+    },
+    {
+      "type": "packages",
+      "format": "{pacman} pacman, {flatpak-system} flatpak-system, {flatpak-user} flatpak-user"
+    },
+    {
+      "type": "localip",
+      "format": ""
+    },
+    {
+      "type": "title",
+      "format": "├─── {#94}Hardware{#} ──────────────────────────────────────────┤"
+    },
+    {
+      "type": "display",
+      "format": "{6} {1}x{2}@{3}"
+    },
+    {
+      "type": "host",
+      "format": "{2}"
+    },
+    {
+      "type": "cpu",
+      "format": "{1}"
+    },
+    {
+      "type": "gpu",
+      "format": "{1} {2}"
+    },
+    {
+      "type": "title",
+      "format": "├──── {#94}Memory{#} ───────────────────────────────────────────┤"
+    },
+    {
+      "type": "memory",
+      "format": "{4} {1} / {2}"
+    },
+    {
+      "type": "disk",
+      "format": "{13} {1} / {2}"
+    },
+    {
+      "type": "zpool",
+      "format": ""
+    },
+    {
+      "type": "title",
+      "format": "╰─── ≺ {#94}{user-name}{#} ☦ {#94}{host-name}{#} ≻ ─────────────────────────────────────╯"
+    }
   ]
 }
