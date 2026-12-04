@@ -1,1 +1,55 @@
-/home/nn/.local/share/themes/oomox-Ricer/gtk-4.0/gtk.css
+/* kosm:begin kosm */
+:root {
+  --accent-bg-color: #2e8799ff;
+  --accent-fg-color: #041c26ff;
+  --accent-color: #28a2b9ff;
+  --destructive-bg-color: #993d48ff;
+  --destructive-fg-color: #a3c5ccff;
+  --destructive-color: #bc4d5aff;
+  --success-bg-color: #3d9960ff;
+  --success-fg-color: #041c26ff;
+  --success-color: #45b571ff;
+  --warning-bg-color: #7a993dff;
+  --warning-fg-color: #041c26ff;
+  --warning-color: #8fb445ff;
+  --error-bg-color: #993d48ff;
+  --error-fg-color: #a3c5ccff;
+  --error-color: #bc4d5aff;
+  --window-bg-color: #041c2680;
+  --window-fg-color: #a3c5ccff;
+  --view-bg-color: #00060f40;
+  --view-fg-color: #a3c5ccff;
+  --headerbar-bg-color: #1c354040;
+  --headerbar-fg-color: #a3c5ccff;
+  --headerbar-border-color: #213a45ff;
+  --headerbar-backdrop-color: #041c2640;
+  --headerbar-shade-color: #041c2680;
+  --headerbar-darker-shade-color: #041c2680;
+  --sidebar-bg-color: #1c354040;
+  --sidebar-fg-color: #a3c5ccff;
+  --sidebar-backdrop-color: #041c2640;
+  --sidebar-shade-color: #041c2680;
+  --secondary-sidebar-bg-color: #1c354040;
+  --secondary-sidebar-fg-color: #a3c5ccff;
+  --secondary-sidebar-backdrop-color: #041c2640;
+  --secondary-sidebar-shade-color: #041c2680;
+  --card-bg-color: #1c354040;
+  --card-fg-color: #a3c5ccff;
+  --card-shade-color: #041c2680;
+  --dialog-bg-color: #17303aff;
+  --dialog-fg-color: #a3c5ccff;
+  --popover-bg-color: #17303aff;
+  --popover-fg-color: #a3c5ccff;
+  --popover-shade-color: #041c2680;
+  --thumbnail-bg-color: #1c354040;
+  --thumbnail-fg-color: #a3c5ccff;
+  --shade-color: #041c2680;
+  --sidebar-border-color: #213a45ff;
+  --secondary-sidebar-border-color: #213a45ff;
+  --active-toggle-bg-color: #17303a80;
+  --active-toggle-fg-color: #a3c5ccff;
+  --overview-bg-color: #041c2680;
+  --overview-fg-color: #a3c5ccff;
+  --scrollbar-outline-color: #041c2680;
+}
+/* kosm:end */
