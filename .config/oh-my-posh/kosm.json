@@ -1,0 +1,133 @@
+{
+  "$schema": "https://raw.githubusercontent.com/JanDeDobbeleer/oh-my-posh/main/themes/schema.json",
+  "version": 4,
+  "final_space": true,
+  "console_title_template": "{{if .Root}} ⚡ {{end}}{{.Folder | replace \"~\" \"\"}} @ {{.HostName}}",
+  "palette": {
+    "foreground": "#a3c5cc",
+    "background": "#041c26",
+    "accent": "#2e8799",
+    "secondary": "#2e9990",
+    "tertiary": "#845c99",
+    "info": "#2e8799",
+    "success": "#3d9960",
+    "warning": "#7a993d",
+    "error": "#993d48",
+    "added": "#3d9960",
+    "changed": "#7a993d",
+    "removed": "#993d48",
+    "black": "#041c26",
+    "white": "#a3c5cc",
+    "gray": "#4e6a74",
+    "red": "#993d48",
+    "orange": "#995b2e",
+    "yellow": "#7a993d",
+    "lime": "#5e9a4e",
+    "green": "#3d9960",
+    "teal": "#2a9a7b",
+    "cyan": "#2e9990",
+    "sky": "#299096",
+    "blue": "#2e8799",
+    "purple": "#4d7399",
+    "magenta": "#845c99",
+    "pink": "#934a77",
+    "accent-dark": "#257180",
+    "on-accent-dark": "#041c26",
+    "accent-light": "#379eb3",
+    "on-accent-light": "#041c26",
+    "accent-lighter": "#41b5cd",
+    "on-accent-lighter": "#041c26",
+    "git-changed": "#26827a",
+    "on-git-changed": "#041c26",
+    "git-diverged": "#3f5f7f",
+    "on-git-diverged": "#a3c5cc",
+    "git-ahead": "#328151",
+    "on-git-ahead": "#041c26",
+    "git-behind": "#688233",
+    "on-git-behind": "#041c26",
+    "on-accent": "#041c26",
+    "root": "#45171d"
+  },
+  "blocks": [
+    {
+      "type": "prompt",
+      "alignment": "left",
+      "segments": [
+        {
+          "type": "time",
+          "style": "diamond",
+          "foreground": "p:on-accent-dark",
+          "background": "p:accent-dark",
+          "template": "🕰   {{ .CurrentDate | date .Format }} ",
+          "leading_diamond": "",
+          "trailing_diamond": "",
+          "options": {
+            "time_format": "15:04:05"
+          }
+        },
+        {
+          "type": "os",
+          "style": "diamond",
+          "foreground": "p:on-accent",
+          "background": "p:accent",
+          "template": " {{ .Icon }}  ",
+          "leading_diamond": ""
+        },
+        {
+          "type": "session",
+          "style": "diamond",
+          "foreground": "p:on-accent",
+          "background": "p:accent",
+          "foreground_templates": [
+            "{{ if .Root }}p:root{{ end }}"
+          ],
+          "template": "{{ if .SSHSession }} {{ end }}{{ .UserName }} ☦ {{ .HostName }} ",
+          "trailing_diamond": ""
+        },
+        {
+          "type": "path",
+          "style": "diamond",
+          "foreground": "p:on-accent-light",
+          "background": "p:accent-light",
+          "template": " {{ .Path }} ",
+          "leading_diamond": "",
+          "trailing_diamond": "",
+          "options": {
+            "folder_icon": " ",
+            "folder_separator_icon": "  ",
+            "home_icon": "",
+            "style": "unique",
+            "max_depth": 1
+          }
+        },
+        {
+          "type": "git",
+          "style": "diamond",
+          "foreground": "p:on-accent-lighter",
+          "background": "p:accent-lighter",
+          "foreground_templates": [
+            "{{ if or (.Working.Changed) (.Staging.Changed) }}p:on-git-changed{{ end }}",
+            "{{ if and (gt .Ahead 0) (gt .Behind 0) }}p:on-git-diverged{{ end }}",
+            "{{ if gt .Ahead 0 }}p:on-git-ahead{{ end }}",
+            "{{ if gt .Behind 0 }}p:on-git-behind{{ end }}"
+          ],
+          "background_templates": [
+            "{{ if or (.Working.Changed) (.Staging.Changed) }}p:git-changed{{ end }}",
+            "{{ if and (gt .Ahead 0) (gt .Behind 0) }}p:git-diverged{{ end }}",
+            "{{ if gt .Ahead 0 }}p:git-ahead{{ end }}",
+            "{{ if gt .Behind 0 }}p:git-behind{{ end }}"
+          ],
+          "template": " {{ .UpstreamIcon }}  {{ .HEAD }}{{ if .Staging.Changed }}   {{ .Staging.String }}{{ end }}{{ if and (.Working.Changed) (.Staging.Changed) }}  |{{ end }}{{ if .Working.Changed }}   {{ .Working.String }}{{ end }}{{ if gt .StashCount 0 }}   {{ .StashCount }}{{ end }} ",
+          "leading_diamond": "",
+          "trailing_diamond": "",
+          "powerline_symbol": "",
+          "options": {
+            "fetch_stash_count": true,
+            "fetch_status": true,
+            "fetch_upstream_icon": true
+          }
+        }
+      ]
+    }
+  ]
+}
