@@ -1,0 +1,32 @@
+{
+  "id": "kosm",
+  "display_name": "Krystallos",
+  "fg": "#a3c5cc",
+  "bg": "#041c26",
+  "cursor": "#a3c5cc",
+  "selection_bg": "#213a45",
+  "black": "#041c26",
+  "red": "#993d48",
+  "green": "#3d9960",
+  "yellow": "#7a993d",
+  "blue": "#2e8799",
+  "purple": "#845c99",
+  "cyan": "#2e9990",
+  "white": "#a3c5cc",
+  "bright_black": "#023142",
+  "bright_red": "#bc4d5a",
+  "bright_green": "#45b571",
+  "bright_yellow": "#8fb445",
+  "bright_blue": "#28a2b9",
+  "bright_purple": "#a06fba",
+  "bright_cyan": "#25b6ab",
+  "bright_white": "#ace3ee",
+  "chrome": {
+    "accent": "#2e8799",
+    "success": "#3d9960",
+    "warning": "#7a993d",
+    "error": "#993d48",
+    "info": "#a3c5cc",
+    "surface": "#041c26"
+  }
+}
