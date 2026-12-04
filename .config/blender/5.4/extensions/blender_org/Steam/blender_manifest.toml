@@ -1,0 +1,16 @@
+schema_version = "1.0.0"
+
+id = "Steam"
+version = "3.0.5"
+name = "Steam"
+tagline = "Inspired by the old Steam UI. "
+maintainer = "ArtinŌr <artinorr@gmail.com>"
+type = "theme"
+
+blender_version_min = "5.0.0"
+
+tags = ["Inspired By"]
+
+license = [
+  "SPDX:GPL-2.0-or-later",
+]

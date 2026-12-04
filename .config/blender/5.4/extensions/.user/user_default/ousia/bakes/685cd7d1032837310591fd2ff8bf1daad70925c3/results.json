@@ -1,0 +1,1 @@
+{"inputs": {"base_metalness": {"file": "base_metalness_specular_roughness.png", "channel": 0, "scale": 1.0, "is_srgb": false}, "specular_roughness": {"file": "base_metalness_specular_roughness.png", "channel": 1, "scale": 1.0, "is_srgb": false}, "geometry_normal": {"file": "geometry_normal.png", "channel": 0, "scale": 1.0, "is_srgb": false}}, "seams": []}

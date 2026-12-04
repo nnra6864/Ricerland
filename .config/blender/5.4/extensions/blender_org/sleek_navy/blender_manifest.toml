@@ -1,0 +1,21 @@
+schema_version = "1.0.0"
+
+id = "sleek_navy"
+version = "1.2.0"
+name = "SleekNavy"
+tagline = "A sleek navy-blue Blender theme with professional appearance"
+maintainer = "Alex Martel <martel6ix@gmail.com>"
+type = "theme"
+
+website = "https://www.artstation.com/martel6ix"
+tags = ["Dark", "Inspired By"]
+
+blender_version_min = "4.2.0"
+
+license = [
+  "SPDX:GPL-3.0-or-later",
+]
+
+copyright = [
+  "2026 Alex Martel",
+]

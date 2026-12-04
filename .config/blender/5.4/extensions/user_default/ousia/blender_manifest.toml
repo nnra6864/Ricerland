@@ -1,0 +1,13 @@
+schema_version = "1.0.0"
+
+id = "ousia"
+version = "0.2.0"
+name = "Ousia"
+tagline = "Exports and bakes OpenPBR materials in glTF for Ousia"
+maintainer = "Ousia"
+type = "add-on"
+blender_version_min = "5.4.0"
+license = ["SPDX:CC0-1.0"]
+
+[permissions]
+files = "Keep baked images between exports"
