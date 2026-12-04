@@ -53,6 +53,11 @@
 
 # RICING #
 
+# kosm
+!/.config/kosm/
+/.config/kosm/*
+!/.config/kosm/kosmoi
+
 # Backgrounds
 !/Pictures/
 /Pictures/*
