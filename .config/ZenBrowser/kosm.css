@@ -1,0 +1,16 @@
+:root {
+  --kosm-foreground: #a3c5ccff;
+  --kosm-accent: #a3c5ccff;
+  --kosm-background: #041c2680;
+  --kosm-button: #041c2680;
+  --kosm-button-hovered: #10283380;
+  --kosm-border: #2e8799ff;
+  --kosm-containers-blue: #2e8799ff;
+  --kosm-containers-turquoise: #2e9990ff;
+  --kosm-containers-green: #3d9960ff;
+  --kosm-containers-yellow: #7a993dff;
+  --kosm-containers-orange: #995b2eff;
+  --kosm-containers-red: #993d48ff;
+  --kosm-containers-pink: #934a77ff;
+  --kosm-containers-purple: #4d7399ff;
+}
