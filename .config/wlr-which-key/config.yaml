@@ -1,7 +1,7 @@
-font: Maple Mono Normal NFP 16
-background: "#081D2680"
-color: "#A3C5CC"
-border: "#267180"
+font: "Maple Mono NFP, Cascadia Code NF, Adwaita Mono 16"
+background: "#041c2680"
+color: "#a3c5ccff"
+border: "#2e8799ff"
 separator: "  ⪧  "
 border_width: 2
 corner_r: 10
