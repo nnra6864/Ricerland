@@ -1,23 +1,9 @@
-config-file = Ricer
+config-file = kosm
 gtk-single-instance = true
 quit-after-last-window-closed = false
 
-font-synthetic-style = true
-font-size = 13
-
-cursor-style = block
-focus-follows-mouse = true
-
-window-decoration = server
-window-padding-x = 10
-window-padding-y = 10
-
-resize-overlay = never
 image-storage-limit = 4294967295
 confirm-close-surface = false
-
-custom-shader-animation = true
-custom-shader = ./shaders/ghostty-cursor-shaders/cursor_warp.glsl
 
 # Conflicts with many common binds, such as ones in lazy git
 keybind = ctrl+enter=unbind

@@ -1,0 +1,43 @@
+font-family = Maple Mono NFP
+font-family = Cascadia Code NF
+font-family = Adwaita Mono
+font-size = 13
+background = #041c26
+foreground = #a3c5cc
+selection-foreground = #bcdfe6
+selection-background = #213a45
+palette = 0=#041c26
+palette = 1=#993d48
+palette = 2=#3d9960
+palette = 3=#7a993d
+palette = 4=#2e8799
+palette = 5=#845c99
+palette = 6=#2e9990
+palette = 7=#a3c5cc
+palette = 8=#023142
+palette = 9=#bc4d5a
+palette = 10=#45b571
+palette = 11=#8fb445
+palette = 12=#28a2b9
+palette = 13=#a06fba
+palette = 14=#25b6ab
+palette = 15=#ace3ee
+cursor-color = #a3c5cc
+cursor-style = block
+background-opacity = 0.5
+background-blur = 20
+unfocused-split-fill = #041c26
+split-divider-color = #213a45
+search-foreground = #041c26
+search-background = #2e9990
+search-selected-foreground = #041c26
+search-selected-background = #2e8799
+window-padding-x = 10
+window-padding-y = 10
+window-decoration = server
+window-titlebar-background = #041c26
+window-titlebar-foreground = #a3c5cc
+resize-overlay = never
+focus-follows-mouse = true
+custom-shader = ./shaders/smooth_cursor.glsl
+custom-shader-animation = true
