@@ -13,13 +13,13 @@ paru -Syu --devel --sudoloop \
     aur/hyprlang-git \
     aur/hyprcursor-git \
     aur/aquamarine-git \
-    aur/xdg-desktop-portal-hyprland-git \
-    aur/hyprwire-git \
     aur/hyprtoolkit-git \
-    aur/hyprland-git \
-    aur/hypridle-git \
     aur/hyprland-guiutils-git \
     aur/hyprland-qt-support-git \
+    aur/xdg-desktop-portal-hyprland-git \
+    aur/hyprwire-git \
+    aur/hyprland-git \
+    aur/hypridle-git \
     aur/hyprlock-git \
     aur/hyprpaper-git \
     aur/hyprpicker-git \
@@ -38,10 +38,10 @@ ya pkg upgrade
 flatpak update -y
 
 # Update zlist
-pushd "$HOME/Packages/zlist"
-git pull --recurse
-zig build -Doptimize=ReleaseFast
-popd
+(
+    cd "$HOME/Packages/zlist" || exit
+    git pull --recurse && git submodule update --init --recursive && zig build -Doptimize=ReleaseFast
+) || echo "zlist: update failed" >&2
 
 # Update fonts
 "$HOME/Packages/maple-font/update.sh"
@@ -56,6 +56,5 @@ yes | paru -Scc
 if [ -n "$DISPLAY" ] || [ -n "$WAYLAND_DISPLAY" ]; then
     notify-send "Update" "Update complete"
     paplay /usr/share/sounds/freedesktop/stereo/message.oga &
-else
-    echo "Update complete"
 fi
+echo "Update complete"
