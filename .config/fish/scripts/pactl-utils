@@ -26,7 +26,7 @@ add_inputs() {
             continue
         fi
         if [[ "$source" != *CombinedInput* && "$source" != *monitor* ]] && ! has_loopback "$source" CombinedInput_mix; then
-            pactl load-module module-loopback source="$source" sink=CombinedInput_mix latency_msec=1 source_dont_move=true sink_dont_move=true > /dev/null
+            pactl load-module module-loopback source="$source" sink=CombinedInput_mix latency_msec=20 source_dont_move=true sink_dont_move=true > /dev/null
         fi
     done
 }
@@ -38,7 +38,7 @@ sync_output() {
         for id in $(pactl list short modules | awk '/module-loopback/ && /sink=OutputInput_mix/ {print $1}'); do
             pactl unload-module "$id"
         done
-        pactl load-module module-loopback source="$default.monitor" sink=OutputInput_mix latency_msec=1 source_dont_move=true sink_dont_move=true > /dev/null
+        pactl load-module module-loopback source="$default.monitor" sink=OutputInput_mix latency_msec=20 source_dont_move=true sink_dont_move=true > /dev/null
     fi
 }
 
