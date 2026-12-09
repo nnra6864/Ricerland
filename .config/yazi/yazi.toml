@@ -23,9 +23,8 @@ image_quality = 50
 
 [opener]
 play = [
-    # Immediate is needed due to a bug where the player doesn't open with CUDA
-    { run = "mpv --force-window=immediate %s",                        orphan = true, for = "unix" },
-    { run = '"C:\Program Files\mpv.exe" --force-window=immediate %s', orphan = true, for = "windows" }
+    # force-window=yes so audio gets a window
+    { run = "mpv --force-window=yes %s", orphan = true },
 ]
 edit = [
     { run = "$EDITOR %s",  block = true, for = "unix" },
