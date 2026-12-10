@@ -25,7 +25,7 @@ return {
     },
     decoration = {
         rounding = 10,
-        rounding_power = 2,
+        rounding_power = 2.5,
         shadow = {
             range = 5,
             render_power = 4,

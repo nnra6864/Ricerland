@@ -46,7 +46,7 @@ local values = {
         families = { "Maple Mono NFP", "Cascadia Code NF", "Adwaita Mono" },
         size = 13,
     },
-    border = { size = 2, rounding = 10, rounding_power = 2 },
+    border = { size = 2, rounding = 10, rounding_power = 2.5 },
     gaps = { inner = 5, outer = 10 },
     -- Space between a terminal's text and its window edge, in pixels.
     padding = 10,
