@@ -55,3 +55,6 @@ font_family = "monospace"
 
 [spotlight]
 enabled = false
+
+[workspaces]
+new_window_when_empty = true
