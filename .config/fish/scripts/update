@@ -40,7 +40,7 @@ flatpak update -y
 # Update zlist
 (
     cd "$HOME/Packages/zlist" || exit
-    git pull --recurse && git submodule update --init --recursive && zig build -Doptimize=ReleaseFast
+    git pull --recurse && git submodule update --init --recursive && zvm run master build -Doptimize=ReleaseFast
 ) || echo "zlist: update failed" >&2
 
 # Update fonts
