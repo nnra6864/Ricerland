@@ -28,6 +28,7 @@
 !/.config/environment.d/
 !/.config/declarative-forgejo-mirrors/
 !/.config/hints/
+!/.config/lazygit/
 !/.config/mimeapps.list
 !/.config/symbols
 !/.config/wlr-which-key/
