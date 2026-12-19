@@ -291,12 +291,11 @@ end
 -- The apps in the order their tweaks run.
 local tweaked_apps = { "hyprland", "kitty", "ghostty", "zen", "foot", "equibop", "adwsteamgtk", "hyprtoolkit", "gtk", "kde", "qtct", "counter_strike", "blender" }
 
--- Each app the base holds, changed by its tweak in the look's theme; the look is a copy for
--- this call, so blender may change its theme.
-local function tweak(base, look)
+-- Each app the base holds, changed by its tweak in `theme`, which blender may change.
+local function tweak(base, theme)
     for _, name in ipairs(tweaked_apps) do
         local app = base[name]
-        if app ~= nil then tweaks[name](app, look.theme) end
+        if app ~= nil then tweaks[name](app, theme) end
     end
 end
 
@@ -333,13 +332,19 @@ local function lookFor(theme)
             cursor = values.cursor,
             blur = values.blur_behind,
         },
-        tweak = tweak,
     }
+end
+
+-- The `apps` chosen wearing `look` in `theme`, then OG Steam's changes to single apps.
+local function wear(look, theme, apps)
+    local base = kosm_base.fromTheme(look, theme, apps)
+    tweak(base, theme)
+    return { base = base }
 end
 
 -- The apps left out need paths or files of a particular machine.
 local function from(look)
-    return { base = kosm_base.from(look, { except = { "counter_strike", "counter_strike_2", "ohmyposh" } }) }
+    return wear(look, look.theme, { except = { "counter_strike", "counter_strike_2", "oh_my_posh" } })
 end
 
 --- The base's apps.
@@ -349,6 +354,11 @@ local Base = {
 
 return {
     Base = Base,
+    --- The base's `apps` wearing `look`, with OG Steam's changes to single apps, in place of
+    --- `kosm_base.from`.
+    from = kosm.takes(kosm_base.Look, kosm_base.Apps, function(look, apps) return wear(look, look.theme, apps) end),
+    --- The same in `theme` instead of the look's own, as `kosm_base.fromTheme`.
+    fromTheme = kosm.takes(kosm_base.Look, kosm.Theme, kosm_base.Apps, wear),
     --- OG Steam's look, for any kosmos built on the base.
     look = kosm.value(kosm_base.Look, function() return lookFor(themeFor(values.palette, values.mode, "OG Steam", values.background_alpha)) end),
     --- OG Steam's look in glass: the same, translucent.

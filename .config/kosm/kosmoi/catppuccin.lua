@@ -102,9 +102,14 @@ local function lookFor(flavor, mode, name)
     return { theme = theme, fonts = fonts, values = values }
 end
 
+-- The `apps` chosen wearing `look` in `theme`; Catppuccin changes no single app.
+local function wear(look, theme, apps)
+    return { base = kosm_base.fromTheme(look, theme, apps) }
+end
+
 -- The apps left out need paths or files of a particular machine.
 local function from(look)
-    return { base = kosm_base.from(look, { except = { "counter_strike", "counter_strike_2", "ohmyposh" } }) }
+    return wear(look, look.theme, { except = { "counter_strike", "counter_strike_2", "oh_my_posh" } })
 end
 
 --- The base's apps.
@@ -114,6 +119,11 @@ local Base = {
 
 return {
     Base = Base,
+    --- The base's `apps` wearing `look` (Catppuccin changes no single app), in place of
+    --- `kosm_base.from`.
+    from = kosm.takes(kosm_base.Look, kosm_base.Apps, function(look, apps) return wear(look, look.theme, apps) end),
+    --- The same in `theme` instead of the look's own, as `kosm_base.fromTheme`.
+    fromTheme = kosm.takes(kosm_base.Look, kosm.Theme, kosm_base.Apps, wear),
     --- Mocha's look, Catppuccin's own: the kosmos itself.
     look = kosm.value(kosm_base.Look, function() return lookFor(palettes.mocha, "dark", "Catppuccin Mocha") end),
     --- Macchiato's look.

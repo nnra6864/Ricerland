@@ -70,10 +70,10 @@ local values = {
 }
 
 -- Every icon in Everforest's accent, flat: one solid color, grays and shading included.
-local function tweak(base, look)
+local function tweak(base, theme)
     local beautyline = kosm.get(base, "icons.icons.beautyline")
     if beautyline == nil then return end
-    beautyline.all = { theme = look.theme, colors = { roles = { "accent" } }, mode = "nearest", grays = "match" }
+    beautyline.all = { theme = theme, colors = { roles = { "accent" } }, mode = "nearest", grays = "match" }
 end
 
 -- The look of `style` in `mode`: its colors with its green as the accent and flat icons, on
@@ -81,12 +81,19 @@ end
 local function lookFor(style, mode, name)
     local theme = kosm.Theme.from({ palette = style, mode = mode, roles = { accent = style.green } })
     theme.name = name
-    return { theme = theme, fonts = fonts, values = values, tweak = tweak }
+    return { theme = theme, fonts = fonts, values = values }
+end
+
+-- The `apps` chosen wearing `look` in `theme`, then its flat icons.
+local function wear(look, theme, apps)
+    local base = kosm_base.fromTheme(look, theme, apps)
+    tweak(base, theme)
+    return { base = base }
 end
 
 -- The apps left out need paths or files of a particular machine.
 local function from(look)
-    return { base = kosm_base.from(look, { except = { "counter_strike", "counter_strike_2", "ohmyposh" } }) }
+    return wear(look, look.theme, { except = { "counter_strike", "counter_strike_2", "oh_my_posh" } })
 end
 
 --- The base's apps.
@@ -96,6 +103,11 @@ local Base = {
 
 return {
     Base = Base,
+    --- The base's `apps` wearing `look`, with Everforest's changes to single apps, in place of
+    --- `kosm_base.from`.
+    from = kosm.takes(kosm_base.Look, kosm_base.Apps, function(look, apps) return wear(look, look.theme, apps) end),
+    --- The same in `theme` instead of the look's own, as `kosm_base.fromTheme`.
+    fromTheme = kosm.takes(kosm_base.Look, kosm.Theme, kosm_base.Apps, wear),
     --- Dark medium's look, Everforest's default: the kosmos itself.
     look = kosm.value(kosm_base.Look, function() return lookFor(palettes.medium, "dark", "Everforest") end),
     --- Dark hard's look.
