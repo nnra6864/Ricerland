@@ -1,11 +1,11 @@
 hl.config({
     scrolling = {
         fullscreen_on_one_column = false,
-        column_width             = 0.499,
+        column_width             = 0.5,
         focus_fit_method         = 0,
         follow_focus             = 2,
         follow_min_visible       = 1,
-        explicit_column_widths   = "0.249, 0.332, 0.499, 0.665, 0.749, 1.0",
+        explicit_column_widths   = "0.25, 0.333, 0.5, 0.666, 0.75, 1.0",
         wrap_focus               = false,
         wrap_swapcol             = false,
         direction                = "right"

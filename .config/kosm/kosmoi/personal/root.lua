@@ -161,7 +161,7 @@ function tweaks.hyprland(app, look, host)
 
     app.scrolling = {
         fullscreen_on_one_column = false,
-        column_width = host == "synekdemos" and 1.0 or 0.499,
+        column_width = host == "synekdemos" and 1.0 or 0.5,
         focus_fit_method = host == "synekdemos" and "center" or "clamped_center",
         follow_focus = "soft",
         follow_min_visible = 1,
@@ -307,7 +307,7 @@ end
 -- lighter left to right, git's state in darkened palette colors, and the user in a darker
 -- error color when root. Each segment's text is the foreground or the background, whichever
 -- reads better on that segment's color.
-function tweaks.ohmyposh(app, theme)
+function tweaks.oh_my_posh(app, theme)
     app.file = "~/.config/oh-my-posh/kosm.json"
     app.streaming = kosm.null
     app.final_space = true
@@ -412,7 +412,7 @@ local function personalize(base, look, theme, tweakIcons, wallpaper, host)
     tweaks.terminals(base.kitty, base.ghostty, host)
     tweaks.gtk(base.gtk)
     tweaks.fastfetch(base.fastfetch)
-    tweaks.ohmyposh(base.ohmyposh, theme)
+    tweaks.oh_my_posh(base.oh_my_posh, theme)
     tweaks.zen(base.zen)
     tweaks.nvim(base.nvim)
     base.qtct.qt6ct.style = "Breeze"
@@ -424,31 +424,29 @@ local function personalize(base, look, theme, tweakIcons, wallpaper, host)
     end
 end
 
--- `look` with my keyboard and editor.
-local function personalLook(look)
-    look.values.keyboard = keyboard
-    look.values.editor = "nvim"
-    return look
+-- `base` with my keyboard and editor.
+local function setMySettings(base)
+    base:setSettings({ keyboard = keyboard, editor = "nvim" })
 end
 
--- The base in `look`, with my keyboard and editor, then my settings of single apps on `host`,
--- of the look's icons and its wallpaper.
-local function wearing(look, tweakIcons, wallpaper, host)
-    local mine = personalLook(look)
-    local base = kosm_base.from(mine, chosen_apps)
-    personalize(base, mine, mine.theme, tweakIcons, wallpaper, host)
+-- The base in `look` through its package `wearer` (`krystallos`), with my keyboard and editor,
+-- then my settings of single apps on `host`, of the look's icons and its wallpaper.
+local function wearing(look, wearer, tweakIcons, wallpaper, host)
+    local base = wearer.from(look, chosen_apps).base
+    setMySettings(base)
+    personalize(base, look, look.theme, tweakIcons, wallpaper, host)
     return { base = base }
 end
 
 -- The base in `look` with the theme built from `input`, named `name`, then the same as
 -- `wearing`, with Krystallos' icons.
 local function wearingTheme(look, input, name, background_alpha, wallpaper, host)
-    local mine = personalLook(look)
     local theme = kosm.Theme.from(input)
     theme.name = name
     theme.background_alpha = background_alpha or look.theme.background_alpha
-    local base = kosm_base.fromTheme(mine, theme, chosen_apps)
-    personalize(base, mine, theme, icons.krystallos, wallpaper, host)
+    local base = krystallos.fromTheme(look, theme, chosen_apps).base
+    setMySettings(base)
+    personalize(base, look, theme, icons.krystallos, wallpaper, host)
     return { base = base }
 end
 
@@ -506,18 +504,20 @@ return {
     FrozenParams = FrozenParams,
     --- Krystallos on my base: `kosm apply personal`.
     kosmos = kosm.takes(HostParams, function(params)
-        return wearing(krystallos.look(), icons.krystallos, wallpapers.krystallos, params.host)
+        return wearing(krystallos.look(), krystallos, icons.krystallos, wallpapers.krystallos, params.host)
     end),
     --- Krystallos' light look on my base: `kosm apply personal.light`.
     light = kosm.takes(HostParams, function(params)
-        return wearing(krystallos.light_look(), icons.krystallos, wallpapers.light, params.host)
+        return wearing(krystallos.light_look(), krystallos, icons.krystallos, wallpapers.light, params.host)
     end),
     --- `look` on my base, with the icons and wallpaper of the looks named `name` (`everforest`,
     --- `catppuccin`, `og_steam`), the bright picture for a light look. For the groups:
     --- `personal.wearing(everforest.hard_look(), "everforest")`.
     wearing = kosm.takes(kosm_base.Look, kosm.text, function(look, name)
         local wallpaper = look.theme.mode == "light" and wallpapers.light or wallpapers[name]
-        return wearing(look, icons[name], wallpaper)
+        local wearer = ({ everforest = everforest, catppuccin = catppuccin, og_steam = og_steam })[name]
+        if wearer == nil then error("personal.wearing: no look package named '" .. name .. "'") end
+        return wearing(look, wearer, icons[name], wallpaper)
     end),
     --- Krystallos' fonts with colors, translucency, blur and shapes taken from a picture, by
     --- default a random one of my wallpapers: `kosm apply personal.image`. `--colors-only true`
@@ -527,7 +527,7 @@ return {
             local input = params.wallpaper:themeInput(image.options)
             return wearingTheme(krystallosIn(input.mode), input, image.name, image.background_alpha, params.wallpaper.path, params.host)
         end
-        return wearing(lookFromImage(params.wallpaper), icons.krystallos, params.wallpaper.path, params.host)
+        return wearing(lookFromImage(params.wallpaper), krystallos, icons.krystallos, params.wallpaper.path, params.host)
     end),
     --- Krystallos' fonts and values in the theme built from `input`, named `name`, with
     --- `wallpaper` on every monitor; Krystallos' light look for a light theme. For scripts:
