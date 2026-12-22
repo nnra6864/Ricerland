@@ -171,6 +171,7 @@ mirrors = [
     "https://github.com/RRethy/nvim-treesitter-endwise",
     "https://github.com/RRethy/nvim-treesitter-textsubjects",
     "https://github.com/RRethy/vim-illuminate",
+    "https://github.com/rtk-ai/rtk",
     "https://github.com/Sadsnake1",
     "https://github.com/saghen/blink.cmp",
     "https://github.com/saghen/blink.indent",
