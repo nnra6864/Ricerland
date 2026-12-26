@@ -10,6 +10,9 @@
 
 {
    "$schema": "https://vicinae.com/schemas/config.json",
+   "imports": [
+      "kosm.json"
+   ],
    "global_shortcuts": {
       "toggle": ""
    },
@@ -56,9 +59,11 @@
             }
          }
       },
+      "files": {
+         "enabled": false
+      },
       "shortcuts": {
          "enabled": true
       }
-   },
-   "imports": ["kosm.json"]
+   }
 }
