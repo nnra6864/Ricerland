@@ -11,6 +11,17 @@ hl.bind(defs.main_mod .. "+ bracketleft",  function() resolution.prev() end, {
     description = "Switch to previous resolution preset",
 })
 
+-- Recording FPS
+local gsr_profile = os.getenv("HOME") .. "/.config/fish/scripts/gsr-profile"
+hl.bind(defs.main_mod .. "+ CTRL + bracketright", hl.dsp.exec_cmd(gsr_profile .. " fps next"), {
+    locked = true,
+    description = "Switch to next recording fps",
+})
+hl.bind(defs.main_mod .. "+ CTRL + bracketleft",  hl.dsp.exec_cmd(gsr_profile .. " fps prev"), {
+    locked = true,
+    description = "Switch to previous recording fps",
+})
+
 -- Window
 hl.bind(defs.main_mod .. "+ F",         hl.dsp.window.fullscreen("fullscreen"),
     { description = "Toggle window fullscreen" })

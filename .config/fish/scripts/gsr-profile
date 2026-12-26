@@ -1,0 +1,178 @@
+#!/usr/bin/env bash
+# Switch gpu-screen-recorder (gsr-ui) capture fps, with a default per resolution profile.
+
+set -uo pipefail
+
+# Available fps per profile, the first one is the default
+declare -A profiles=(
+    [high]="60"
+    [wide]="120 60"
+    [fhd]="120 60"
+)
+declare -A labels=(
+    [high]="5120x1440"
+    [wide]="2560x1440"
+    [fhd]="1920x1080"
+)
+
+config=~/.config/gpu-screen-recorder/config_ui
+state_dir="${XDG_STATE_HOME:-$HOME/.local/state}/gsr-profile"
+mkdir -p "$state_dir"
+
+usage() {
+    echo "Usage:"
+    echo "gsr-profile use <${!profiles[*]}>   switch profile, using its default fps"
+    echo "gsr-profile fps <next|prev|number>  change fps within the current profile"
+    echo "gsr-profile status                  print profile, fps and replay state"
+    exit 1
+}
+
+notify() {
+    notify-send -t 2000 -h string:x-dunst-stack-tag:gsr_profile "$@"
+}
+
+die() {
+    echo "$1" >&2
+    notify -u critical "Screen recorder" "$1"
+    exit 1
+}
+
+current_profile() {
+    local name
+    name=$(cat "$state_dir/profile" 2> /dev/null)
+    [[ -n "$name" && -n "${profiles[$name]:-}" ]] || name=high
+    echo "$name"
+}
+
+current_fps() {
+    jq -r '.replay.record_options.fps' "$config"
+}
+
+write_fps() {
+    jq --argjson fps "$1" \
+        '.replay.record_options.fps = $fps | .record.record_options.fps = $fps' \
+        "$config" > "$config.tmp" && mv "$config.tmp" "$config"
+}
+
+# gsr-ui drops commands that come right after another one
+gsr() {
+    gsr-ui-cli "$1" > /dev/null
+    sleep 0.3
+}
+
+# replay_on [fps], checks the recorder itself since the gsr-ui status is unreliable when polled
+replay_on() {
+    pgrep -f "^gpu-screen-recorder .*-f ${1:-[0-9]+} .*-r [0-9]+ " > /dev/null
+}
+
+# Wait up to 3s for a command to succeed
+wait_for() {
+    for _ in {1..30}; do
+        "$@" && return 0
+        sleep 0.1
+    done
+    return 1
+}
+
+replay_off() {
+    ! replay_on
+}
+
+# Print the fps $1 steps away from the current one in the current profile
+step_fps() {
+    local options i idx=0 current
+    read -ra options <<< "${profiles[$(current_profile)]}"
+    current=$(current_fps)
+    for i in "${!options[@]}"; do
+        [ "${options[i]}" = "$current" ] && idx=$i
+    done
+    echo "${options[(idx + $1 + ${#options[@]}) % ${#options[@]}]}"
+}
+
+# Load the config, restarting replay only if it was on. When switching quickly only the last call does it.
+apply() {
+    pgrep -x gsr-ui > /dev/null || return 0
+
+    exec 8> "$state_dir/apply.lock"
+    flock 8
+    sleep 0.5
+    [ "$(cat "$state_dir/request")" = "$request" ] || return 0
+
+    if [ "$(cat "$state_dir/replay")" = off ]; then
+        gsr reload-config
+        return 0
+    fi
+
+    # Retried since a command can get lost, or the monitor can still be changing modes
+    for _ in 1 2 3; do
+        gsr stop-replay
+        wait_for replay_off || continue
+        gsr reload-config
+        gsr start-replay
+        wait_for replay_on "$fps" || continue
+        sleep 1
+        replay_on "$fps" && return 0
+    done
+    die "Replay failed to restart at $fps fps!"
+}
+
+[ $# -ge 1 ] || usage
+
+# Remember if replay is on, unless another switch is restarting it and it's only briefly off
+save_replay_state() {
+    exec 8> "$state_dir/apply.lock"
+    if flock -n 8; then
+        replay_on && echo on > "$state_dir/replay" || echo off > "$state_dir/replay"
+    fi
+    exec 8>&-
+}
+
+# Held only while changing the settings, so quick presses each count
+exec 9> "$state_dir/config.lock"
+flock 9
+
+[ "$1" = status ] || save_replay_state
+
+case "$1" in
+    use)
+        [[ -n "${2:-}" && -n "${profiles[$2]:-}" ]] || die "Unknown profile: ${2:-}"
+        fps="${profiles[$2]%% *}"
+        write_fps "$fps" || die "Couldn't update $config"
+        echo "$2" > "$state_dir/profile"
+        ;;
+    fps)
+        case "${2:-}" in
+            next) fps=$(step_fps 1) ;;
+            prev) fps=$(step_fps -1) ;;
+            *)
+                [[ "${2:-}" =~ ^[1-9][0-9]*$ ]] || usage
+                fps="$2"
+                ;;
+        esac
+        # Don't lose the replay buffer when there's nothing to switch to
+        if [[ "$2" != "$fps" && "$fps" = "$(current_fps)" ]]; then
+            notify "Only $fps fps available" "${labels[$(current_profile)]}"
+            exit
+        fi
+        write_fps "$fps" || die "Couldn't update $config"
+        ;;
+    status)
+        replay_on && replay=on || replay=off
+        echo "$(current_profile) ${labels[$(current_profile)]} $(current_fps)fps, replay $replay"
+        exit
+        ;;
+    *)
+        usage
+        ;;
+esac
+
+request="$$-$(date +%s%N)"
+echo "$request" > "$state_dir/request"
+profile=$(current_profile)
+body="${labels[$profile]}"
+[ "$(cat "$state_dir/replay")" = on ] || body+=", replay is off"
+flock -u 9
+exec 9>&-
+
+notify "Recording at $fps fps" "$body"
+apply

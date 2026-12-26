@@ -2,6 +2,7 @@ local M = {}
 
 local STATE_DIR  = (os.getenv("XDG_STATE_HOME") or (os.getenv("HOME") .. "/.local/state")) .. "/hypr"
 local STATE_FILE = STATE_DIR .. "/resolution.lua"
+local GSR_PROFILE = os.getenv("HOME") .. "/.config/fish/scripts/gsr-profile"
 
 local profiles = {
     high = {
@@ -60,7 +61,8 @@ function M.switch(profile_name)
     end
 
     write_state(profile_name)
-    hl.exec_cmd("hyprctl reload")
+    -- gsr-profile goes first so it sees if replay is on before the mode changes
+    hl.exec_cmd(GSR_PROFILE .. " use " .. profile_name .. " & sleep 0.1; hyprctl reload")
 end
 
 local function index_of(name)
