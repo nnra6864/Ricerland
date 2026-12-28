@@ -1,0 +1,32 @@
+#!/usr/bin/env bash
+# Claude Code Stop/Notification hook: quiet sound + desktop notification + KDE
+# Connect ping when Claude is really finished or needs input.
+
+phone="nn@polytropos"
+sound="/usr/share/sounds/freedesktop/stereo/message.oga"
+volume=100 # percent
+
+input="$(cat)"
+
+# Stop also fires when Claude only pauses until a background task or a one-shot
+# wakeup resumes it. Stay quiet then; the last Stop has nothing left in flight.
+jq -e '.hook_event_name == "Stop" and (
+    any(.background_tasks[]?; .status | IN("completed", "failed", "killed", "stopped") | not)
+    or any(.session_crons[]?; .recurring == false)
+)' <<<"$input" >/dev/null 2>&1 && exit 0
+
+event="$(jq -r '.hook_event_name // empty' <<<"$input" 2>/dev/null)"
+dir="$(jq -r '.cwd // empty' <<<"$input" 2>/dev/null)"
+dir="${dir:-$PWD}"
+[ "$dir" = "$HOME" ] && project="~" || project="${dir##*/}"
+[ "$event" = "Notification" ] && msg="Needs input in $project" || msg="Finished in $project"
+
+# Backgrounded and detached from stdout so Claude never waits on them.
+# --ping-msg, not --ring: ring is find-my-phone, full volume until dismissed.
+{
+    notify-send -a "Claude Code" "Claude" "$msg" &
+    timeout 10 kdeconnect-cli -n "$phone" --ping-msg "Claude: $msg" &
+    timeout 10 paplay --volume=$((65536 * volume / 100)) "$sound" &
+} >/dev/null 2>&1
+
+exit 0
