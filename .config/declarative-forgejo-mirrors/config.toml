@@ -70,6 +70,7 @@ mirrors = [
     "https://github.com/GustavEikaas/easy-dotnet-server",
     "https://github.com/GustavEikaas/easy-dotnet.nvim",
     "https://github.com/GustavEikaas/GustavEikaas",
+    "https://github.com/handy-computer/transcribe.cpp",
     "https://github.com/handzlikchris",
     "https://github.com/harfbuzz/harfbuzz",
     "https://github.com/here-Leslie-Lau/zlist",
