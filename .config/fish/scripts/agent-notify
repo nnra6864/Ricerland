@@ -1,15 +1,18 @@
 #!/usr/bin/env bash
-# Claude Code Stop/Notification hook: quiet sound + desktop notification + KDE
-# Connect ping when Claude is really finished or needs input.
+# Quiet sound + desktop notification + KDE Connect ping when a coding agent is
+# really finished, failed or needs input.
+# Usage: agent-notify NAME < json, where the json has hook_event_name (Stop,
+# Failed or Notification) and cwd.
 
 phone="nn@polytropos"
 sound="/usr/share/sounds/freedesktop/stereo/message.oga"
 volume=100 # percent
 
+name="${1:-Agent}"
 input="$(cat)"
 
-# Stop also fires when Claude only pauses until a background task or a one-shot
-# wakeup resumes it. Stay quiet then; the last Stop has nothing left in flight.
+# Stop can also fire when the agent only pauses until a background task or a
+# one-shot wakeup resumes it. Stay quiet then; the last Stop has none left.
 jq -e '.hook_event_name == "Stop" and (
     any(.background_tasks[]?; .status | IN("completed", "failed", "killed", "stopped") | not)
     or any(.session_crons[]?; .recurring == false)
@@ -19,13 +22,17 @@ event="$(jq -r '.hook_event_name // empty' <<<"$input" 2>/dev/null)"
 dir="$(jq -r '.cwd // empty' <<<"$input" 2>/dev/null)"
 dir="${dir:-$PWD}"
 [ "$dir" = "$HOME" ] && project="~" || project="${dir##*/}"
-[ "$event" = "Notification" ] && msg="Needs input in $project" || msg="Finished in $project"
+case "$event" in
+    Notification) msg="Needs input in $project" ;;
+    Failed) msg="Failed in $project" ;;
+    *) msg="Finished in $project" ;;
+esac
 
-# Backgrounded and detached from stdout so Claude never waits on them.
+# Backgrounded and detached from stdout so the agent never waits on them.
 # --ping-msg, not --ring: ring is find-my-phone, full volume until dismissed.
 {
-    notify-send -a "Claude Code" "Claude" "$msg" &
-    timeout 10 kdeconnect-cli -n "$phone" --ping-msg "Claude: $msg" &
+    notify-send -a "$name" "$name" "$msg" &
+    timeout 10 kdeconnect-cli -n "$phone" --ping-msg "$name: $msg" &
     timeout 10 paplay --volume=$((65536 * volume / 100)) "$sound" &
 } >/dev/null 2>&1
 
